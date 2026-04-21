@@ -1,0 +1,3052 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1a6b4a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>سیستم مدیریت یتیمان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #1a6b4a;
+  --primary-light: #2a8b62;
+  --primary-dark: #0f4a32;
+  --secondary: #c8a84b;
+  --secondary-light: #e8c86b;
+  --danger: #d94040;
+  --warning: #e07b20;
+  --info: #2566a8;
+  --bg: #f4f6f2;
+  --bg-card: #ffffff;
+  --bg-sidebar: #0f3d27;
+  --text: #1c2b22;
+  --text-muted: #6b8070;
+  --text-light: #a8bdb2;
+  --border: #dce8e0;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.08);
+  --shadow: 0 4px 16px rgba(0,0,0,0.10);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.14);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --radius-lg: 20px;
+  --nav-height: 64px;
+  --header-height: 60px;
+  --font: 'Vazirmatn', Tahoma, Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  direction: rtl;
+  text-align: right;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+/* ─── Login ─────────────────────────────────────────────── */
+#loginPage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #0f3d27 0%, #1a6b4a 50%, #2a8b62 100%);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+#loginPage::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 500px;
+  height: 500px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 50%;
+}
+#loginPage::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: -10%;
+  width: 400px;
+  height: 400px;
+  background: rgba(200,168,75,0.08);
+  border-radius: 50%;
+}
+.loginCard {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 40px 32px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  z-index: 1;
+  animation: slideUp 0.4s ease;
+}
+.loginLogo {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.loginLogo .icon {
+  width: 72px;
+  height: 72px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 24px rgba(26,107,74,0.3);
+}
+.loginLogo h1 {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  line-height: 1.4;
+}
+.loginLogo p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+.formGroup {
+  margin-bottom: 18px;
+}
+.formGroup label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 7px;
+}
+.formGroup input, .formGroup select, .formGroup textarea {
+  width: 100%;
+  padding: 13px 16px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-size: 15px;
+  color: var(--text);
+  background: #fafcfb;
+  direction: rtl;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+}
+.formGroup input:focus, .formGroup select:focus, .formGroup textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(26,107,74,0.1);
+  background: white;
+}
+.formGroup textarea { resize: vertical; min-height: 90px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-light); }
+.btn-secondary { background: var(--secondary); color: #3d2800; }
+.btn-danger { background: var(--danger); color: white; }
+.btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+.btn-ghost { background: transparent; color: var(--text-muted); }
+.btn-ghost:hover { background: var(--border); }
+.btn-icon { padding: 10px; border-radius: var(--radius-sm); }
+.btn-sm { padding: 8px 16px; font-size: 13px; }
+.btn-full { width: 100%; }
+
+.loginBtn { padding: 15px; font-size: 16px; }
+.loginError {
+  background: #fff0f0;
+  border: 1px solid #ffc0c0;
+  color: var(--danger);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  margin-bottom: 16px;
+  display: none;
+}
+
+/* ─── App Layout ─────────────────────────────────────────── */
+#app {
+  display: none;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Sidebar (desktop) */
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 260px;
+  background: var(--bg-sidebar);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+  overflow: hidden;
+}
+.sidebarHeader {
+  padding: 24px 20px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.sidebarLogo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.sidebarLogo .icon {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.sidebarLogo span {
+  color: white;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.userBadge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.06);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+}
+.userAvatar {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.userInfo { flex: 1; min-width: 0; }
+.userInfo .name {
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.userInfo .role {
+  color: rgba(255,255,255,0.5);
+  font-size: 11px;
+  margin-top: 1px;
+}
+
+.sidebarNav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 12px;
+}
+.sidebarNav::-webkit-scrollbar { width: 0; }
+.navSection {
+  margin-bottom: 8px;
+}
+.navSectionTitle {
+  color: rgba(255,255,255,0.35);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 8px 10px 4px;
+  text-transform: uppercase;
+}
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: var(--radius-sm);
+  color: rgba(255,255,255,0.65);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 14px;
+  font-weight: 500;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.navItem:hover { background: rgba(255,255,255,0.07); color: white; }
+.navItem.active {
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(26,107,74,0.4);
+}
+.navItem .navIcon { font-size: 18px; width: 22px; text-align: center; flex-shrink: 0; }
+.navItem .navBadge {
+  margin-right: auto;
+  background: var(--secondary);
+  color: #3d2800;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 10px;
+}
+.sidebarFooter {
+  padding: 12px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.logoutBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 12px;
+  border: none;
+  background: rgba(217,64,64,0.15);
+  color: #ff9090;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.logoutBtn:hover { background: rgba(217,64,64,0.25); }
+
+/* Sidebar overlay (mobile) */
+.sidebarOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 99;
+  backdrop-filter: blur(2px);
+}
+.sidebarOverlay.visible { display: block; }
+
+/* Main content */
+.mainContent {
+  position: fixed;
+  top: 0;
+  right: 260px;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Header */
+.topHeader {
+  height: var(--header-height);
+  background: white;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 12px;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+.menuToggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.menuToggle span {
+  width: 20px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  display: block;
+}
+.pageTitle {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+}
+.headerActions { display: flex; align-items: center; gap: 8px; }
+
+/* Page content */
+.pageContent {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Bottom nav (mobile) */
+.bottomNav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  background: white;
+  border-top: 1px solid var(--border);
+  z-index: 50;
+  padding: 0 4px;
+  box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+}
+.bottomNavInner {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: 2px;
+}
+.bottomNavItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 4px;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 500;
+  transition: all 0.15s;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  position: relative;
+}
+.bottomNavItem .navIcon { font-size: 22px; }
+.bottomNavItem.active { color: var(--primary); }
+.bottomNavItem.active .navIcon { transform: scale(1.1); }
+.bottomNavMore {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 4px;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 500;
+  -webkit-tap-highlight-color: transparent;
+}
+.bottomNavMore .navIcon { font-size: 22px; }
+
+/* More menu (mobile) */
+.moreMenu {
+  display: none;
+  position: fixed;
+  bottom: calc(var(--nav-height) + 8px);
+  left: 8px;
+  right: 8px;
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  z-index: 200;
+  padding: 8px;
+  animation: slideUp 0.2s ease;
+}
+.moreMenu.visible { display: block; }
+.moreMenuGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+}
+.moreMenuItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 14px 8px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  transition: background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.moreMenuItem:hover { background: var(--bg); }
+.moreMenuItem.active { background: rgba(26,107,74,0.1); color: var(--primary); }
+.moreMenuItem .navIcon { font-size: 26px; }
+.moreMenuOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 199;
+}
+.moreMenuOverlay.visible { display: block; }
+
+/* ─── Cards & UI Components ─────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.cardHeader {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cardTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cardBody { padding: 16px 20px; }
+
+/* Stats grid */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.statCard {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.statCard::after {
+  content: attr(data-icon);
+  position: absolute;
+  left: -4px;
+  bottom: -8px;
+  font-size: 52px;
+  opacity: 0.07;
+  line-height: 1;
+}
+.statCard .statNum {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.statCard .statLabel {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.statCard.accent1 .statNum { color: var(--primary); }
+.statCard.accent2 .statNum { color: var(--secondary); }
+.statCard.accent3 .statNum { color: var(--info); }
+.statCard.accent4 .statNum { color: var(--warning); }
+
+/* Table */
+.tableWrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+table {
+  width: 100%;
+  min-width: 500px;
+  border-collapse: collapse;
+  background: white;
+}
+thead th {
+  background: #f0f4f2;
+  padding: 13px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.1s;
+}
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: #f7faf8; }
+tbody td {
+  padding: 13px 16px;
+  font-size: 14px;
+  color: var(--text);
+  text-align: right;
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.badge-green { background: #e0f4ec; color: #1a6b4a; }
+.badge-blue { background: #e0ecf9; color: #2566a8; }
+.badge-orange { background: #fef0e0; color: #e07b20; }
+.badge-red { background: #fde8e8; color: var(--danger); }
+.badge-gray { background: #f0f0f0; color: #666; }
+.badge-gold { background: #fff4d0; color: #7a5a00; }
+
+/* Avatar */
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+/* Search + Filter bar */
+.filterBar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.searchInput {
+  flex: 1;
+  min-width: 180px;
+  position: relative;
+}
+.searchInput input {
+  width: 100%;
+  padding: 11px 40px 11px 16px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-size: 14px;
+  background: white;
+  outline: none;
+  direction: rtl;
+  transition: border-color 0.2s;
+}
+.searchInput input:focus { border-color: var(--primary); }
+.searchInput .searchIcon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+/* Modal */
+.modalOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 300;
+  padding: 20px;
+  align-items: flex-end;
+  justify-content: center;
+  backdrop-filter: blur(2px);
+}
+.modalOverlay.open {
+  display: flex;
+  animation: fadeIn 0.2s ease;
+}
+.modal {
+  background: white;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  width: 100%;
+  max-width: 560px;
+  max-height: 92vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  animation: slideUp 0.3s ease;
+  position: relative;
+}
+.modalHeader {
+  padding: 20px 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 1;
+  padding-top: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.modalHeader h3 {
+  font-size: 17px;
+  font-weight: 700;
+}
+.modalHandle {
+  width: 40px;
+  height: 4px;
+  background: var(--border);
+  border-radius: 4px;
+  margin: 10px auto 0;
+}
+.modalBody { padding: 0 20px 24px; }
+.modalFooter {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 10px;
+  justify-content: flex-start;
+  position: sticky;
+  bottom: 0;
+  background: white;
+}
+
+/* Toast */
+.toastContainer {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+  width: calc(100% - 40px);
+  max-width: 360px;
+}
+.toast {
+  background: white;
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  animation: slideDown 0.3s ease;
+  border-right: 4px solid var(--primary);
+}
+.toast.error { border-right-color: var(--danger); }
+.toast.warning { border-right-color: var(--warning); }
+.toast.success { border-right-color: var(--primary); }
+.toastIcon { font-size: 18px; }
+
+/* Empty state */
+.emptyState {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+.emptyState .emptyIcon { font-size: 56px; margin-bottom: 16px; opacity: 0.5; }
+.emptyState h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+.emptyState p { font-size: 14px; }
+
+/* Loading */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  color: var(--text-muted);
+  flex-direction: column;
+  gap: 16px;
+}
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* Confirm dialog */
+.confirmDialog {
+  text-align: center;
+  padding: 8px;
+}
+.confirmDialog .confirmIcon { font-size: 48px; margin-bottom: 14px; }
+.confirmDialog h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.confirmDialog p { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+.confirmBtns { display: flex; gap: 10px; justify-content: center; }
+
+/* Row info */
+.infoRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.infoRow:last-child { border-bottom: none; }
+.infoLabel { color: var(--text-muted); font-weight: 500; min-width: 110px; flex-shrink: 0; }
+.infoValue { color: var(--text); font-weight: 600; flex: 1; }
+
+/* Grid form */
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.formGrid .full { grid-column: 1 / -1; }
+
+/* Section title */
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.sectionTitle h2 {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* Grade item */
+.gradeItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.gradeItem:last-child { border-bottom: none; }
+.gradeName { flex: 1; font-size: 14px; font-weight: 600; }
+.gradeSubject { font-size: 12px; color: var(--text-muted); }
+.gradeScore {
+  font-size: 20px;
+  font-weight: 800;
+  min-width: 50px;
+  text-align: center;
+}
+.gradeScore.high { color: var(--primary); }
+.gradeScore.mid { color: var(--warning); }
+.gradeScore.low { color: var(--danger); }
+.gradeBar {
+  width: 80px;
+  height: 6px;
+  background: var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.gradeBarFill {
+  height: 100%;
+  border-radius: 6px;
+  background: var(--primary);
+  transition: width 0.6s ease;
+}
+.gradeBarFill.mid { background: var(--warning); }
+.gradeBarFill.low { background: var(--danger); }
+
+/* Book card */
+.bookGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+}
+.bookCard {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.bookCard:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.bookCover {
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+  background: linear-gradient(135deg, #f0f4f2, #e0ece5);
+}
+.bookInfo { padding: 10px 12px; }
+.bookTitle { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.bookAuthor { font-size: 11px; color: var(--text-muted); }
+.bookStatus { margin-top: 8px; }
+
+/* Report card */
+.reportCard {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+  margin-bottom: 12px;
+}
+.reportCard:hover { box-shadow: var(--shadow); }
+.reportIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+/* ─── Responsive ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(100%);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+    box-shadow: var(--shadow-lg);
+  }
+  .mainContent {
+    right: 0;
+    bottom: var(--nav-height);
+  }
+  .menuToggle { display: flex; }
+  .bottomNav { display: flex; }
+  .statsGrid { grid-template-columns: repeat(2, 1fr); }
+  .formGrid { grid-template-columns: 1fr; }
+  .formGrid .full { grid-column: 1; }
+  .pageContent { padding: 16px; }
+  table { min-width: 480px; }
+  .modalOverlay { padding: 0; align-items: flex-end; }
+  .modal { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .bookGrid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+}
+
+@media (min-width: 769px) {
+  .bottomNav { display: none; }
+  .moreMenu { display: none !important; }
+  .moreMenuOverlay { display: none !important; }
+}
+
+@media (max-width: 400px) {
+  .statsGrid { gap: 8px; }
+  .statCard { padding: 14px 12px; }
+  .statCard .statNum { font-size: 24px; }
+  .pageContent { padding: 12px; }
+}
+
+/* ─── Animations ─────────────────────────────────────────── */
+@keyframes slideUp {
+  from { transform: translateY(24px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+@keyframes slideDown {
+  from { transform: translateY(-16px); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Page-specific ──────────────────────────────────────── */
+.page { display: none; animation: slideUp 0.25s ease; }
+.page.active { display: block; }
+
+/* Dashboard welcome */
+.welcomeBanner {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border-radius: var(--radius);
+  padding: 22px 20px;
+  color: white;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.welcomeBanner::after {
+  content: '🕌';
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 58px;
+  opacity: 0.15;
+}
+.welcomeBanner h2 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.welcomeBanner p { font-size: 13px; opacity: 0.85; }
+
+/* Offline indicator */
+.offlineBanner {
+  background: #fff4e0;
+  border: 1px solid #f0c060;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: #7a4800;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.offlineBanner.show { display: flex; }
+
+/* Fab */
+.fab {
+  position: fixed;
+  bottom: calc(var(--nav-height) + 16px);
+  left: 20px;
+  width: 52px;
+  height: 52px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 26px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(26,107,74,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 40;
+  transition: transform 0.2s, box-shadow 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.fab:active { transform: scale(0.93); }
+@media (min-width: 769px) {
+  .fab { bottom: 24px; }
+}
+
+/* Sync status */
+.syncStatus {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.syncDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ccc;
+}
+.syncDot.synced { background: var(--primary); }
+.syncDot.syncing { background: var(--warning); animation: spin 1s linear infinite; }
+.syncDot.error { background: var(--danger); }
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--bg);
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+}
+.tab {
+  flex: 1;
+  padding: 9px 12px;
+  border: none;
+  background: transparent;
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.tab.active {
+  background: white;
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Photo upload */
+.photoUpload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.2s;
+}
+.photoUpload:hover { border-color: var(--primary); }
+.photoUpload .uploadIcon { font-size: 36px; }
+.photoUpload p { font-size: 13px; color: var(--text-muted); }
+.photoPreview {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--primary);
+}
+
+/* orphan detail card */
+.orphanDetailHeader {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.orphanDetailAvatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  border: 3px solid rgba(255,255,255,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.orphanDetailAvatar img { width: 100%; height: 100%; object-fit: cover; }
+.orphanDetailName { font-size: 18px; font-weight: 700; }
+.orphanDetailMeta { font-size: 13px; opacity: 0.85; margin-top: 2px; }
+
+/* Role badge */
+.roleBadge-admin { background: #ffe0b2; color: #e65100; }
+.roleBadge-editor { background: #e3f2fd; color: #1565c0; }
+.roleBadge-viewer { background: #f3e5f5; color: #6a1b9a; }
+</style>
+</head>
+<body>
+
+<!-- ─── Login Page ──────────────────────────────────────────────── -->
+<div id="loginPage">
+  <div class="loginCard">
+    <div class="loginLogo">
+      <div class="icon">🕌</div>
+      <h1>موسسه خیریه رفاه یتیم</h1>
+      <p>سیستم مدیریت یتیمان</p>
+    </div>
+    <div class="loginError" id="loginError">⚠️ <span id="loginErrorMsg"></span></div>
+    <div class="formGroup">
+      <label>نام کاربری</label>
+      <input type="text" id="loginUsername" placeholder="نام کاربری را وارد کنید" autocomplete="username" inputmode="text">
+    </div>
+    <div class="formGroup">
+      <label>رمز عبور</label>
+      <input type="password" id="loginPassword" placeholder="رمز عبور را وارد کنید" autocomplete="current-password">
+    </div>
+    <button class="btn btn-primary btn-full loginBtn" onclick="doLogin()" id="loginBtn">
+      ورود به سیستم
+    </button>
+  </div>
+</div>
+
+<!-- ─── App ─────────────────────────────────────────────────────── -->
+<div id="app">
+
+  <!-- Sidebar overlay -->
+  <div class="sidebarOverlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebarHeader">
+      <div class="sidebarLogo">
+        <div class="icon">🕌</div>
+        <span>موسسه خیریه<br>رفاه یتیم</span>
+      </div>
+      <div class="userBadge">
+        <div class="userAvatar" id="sidebarAvatarIcon">👤</div>
+        <div class="userInfo">
+          <div class="name" id="sidebarUserName">کاربر</div>
+          <div class="role" id="sidebarUserRole">نقش</div>
+        </div>
+      </div>
+    </div>
+    <nav class="sidebarNav">
+      <div class="navSection">
+        <div class="navSectionTitle">اصلی</div>
+        <div class="navItem active" data-page="dashboard">
+          <span class="navIcon">🏠</span> داشبورد
+        </div>
+        <div class="navItem" data-page="orphans">
+          <span class="navIcon">👶</span> یتیمان
+        </div>
+        <div class="navItem" data-page="sponsors">
+          <span class="navIcon">🤝</span> کفلا
+        </div>
+      </div>
+      <div class="navSection">
+        <div class="navSectionTitle">آموزش و فرهنگ</div>
+        <div class="navItem" data-page="grades">
+          <span class="navIcon">📊</span> نمرات
+        </div>
+        <div class="navItem" data-page="library">
+          <span class="navIcon">📚</span> کتابخانه
+        </div>
+      </div>
+      <div class="navSection">
+        <div class="navSectionTitle">مدیریت</div>
+        <div class="navItem" data-page="reports">
+          <span class="navIcon">📋</span> گزارش‌ها
+        </div>
+        <div class="navItem" data-page="users" id="navUsers" style="display:none">
+          <span class="navIcon">👥</span> کاربران
+        </div>
+        <div class="navItem" data-page="settings">
+          <span class="navIcon">⚙️</span> تنظیمات
+        </div>
+      </div>
+    </nav>
+    <div class="sidebarFooter">
+      <div class="syncStatus" style="padding:8px 10px;margin-bottom:8px;">
+        <div class="syncDot synced" id="syncDot"></div>
+        <span id="syncText">همگام‌سازی شده</span>
+      </div>
+      <button class="logoutBtn" onclick="doLogout()">
+        🚪 خروج از سیستم
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="mainContent">
+    <div class="topHeader">
+      <button class="menuToggle" onclick="toggleSidebar()" aria-label="منو">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="pageTitle" id="pageTitle">داشبورد</div>
+      <div class="headerActions">
+        <div class="syncStatus">
+          <div class="syncDot synced" id="syncDot2"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pageContent">
+      <div class="offlineBanner" id="offlineBanner">
+        📵 حالت آفلاین — داده‌ها از حافظه محلی بارگذاری شده‌اند
+      </div>
+
+      <!-- ── Dashboard ── -->
+      <div class="page active" id="page-dashboard">
+        <div class="welcomeBanner">
+          <h2>خوش آمدید، <span id="welcomeName">کاربر</span>!</h2>
+          <p id="welcomeDate">امروز</p>
+        </div>
+        <div class="statsGrid">
+          <div class="statCard accent1" data-icon="👶">
+            <div class="statNum" id="statOrphans">0</div>
+            <div class="statLabel">یتیمان ثبت‌شده</div>
+          </div>
+          <div class="statCard accent2" data-icon="🤝">
+            <div class="statNum" id="statSponsors">0</div>
+            <div class="statLabel">کفلا فعال</div>
+          </div>
+          <div class="statCard accent3" data-icon="📚">
+            <div class="statNum" id="statBooks">0</div>
+            <div class="statLabel">کتب موجود</div>
+          </div>
+          <div class="statCard accent4" data-icon="📊">
+            <div class="statNum" id="statGrades">0</div>
+            <div class="statLabel">نمرات ثبت‌شده</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <div class="cardHeader">
+            <div class="cardTitle">👶 آخرین یتیمان ثبت‌شده</div>
+            <button class="btn btn-sm btn-outline" onclick="navigate('orphans')">مشاهده همه</button>
+          </div>
+          <div class="cardBody" id="recentOrphans">
+            <div class="loading"><div class="spinner"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="cardHeader">
+            <div class="cardTitle">🤝 آخرین کفلا</div>
+            <button class="btn btn-sm btn-outline" onclick="navigate('sponsors')">مشاهده همه</button>
+          </div>
+          <div class="cardBody" id="recentSponsors">
+            <div class="loading"><div class="spinner"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Orphans ── -->
+      <div class="page" id="page-orphans">
+        <div class="sectionTitle">
+          <h2>👶 مدیریت یتیمان</h2>
+          <button class="btn btn-primary btn-sm" onclick="openAddOrphan()" id="addOrphanBtn">+ افزودن</button>
+        </div>
+        <div class="filterBar">
+          <div class="searchInput">
+            <span class="searchIcon">🔍</span>
+            <input type="search" id="orphanSearch" placeholder="جستجوی نام، کد، منطقه..." oninput="renderOrphans()">
+          </div>
+          <select style="padding:11px 12px;border:2px solid var(--border);border-radius:var(--radius-sm);font-family:var(--font);font-size:13px;background:white;outline:none;direction:rtl" id="orphanFilter" onchange="renderOrphans()">
+            <option value="">همه وضعیت‌ها</option>
+            <option value="active">فعال</option>
+            <option value="inactive">غیرفعال</option>
+          </select>
+        </div>
+        <div id="orphansList"></div>
+      </div>
+
+      <!-- ── Sponsors ── -->
+      <div class="page" id="page-sponsors">
+        <div class="sectionTitle">
+          <h2>🤝 مدیریت کفلا</h2>
+          <button class="btn btn-primary btn-sm" onclick="openAddSponsor()" id="addSponsorBtn">+ افزودن</button>
+        </div>
+        <div class="filterBar">
+          <div class="searchInput">
+            <span class="searchIcon">🔍</span>
+            <input type="search" id="sponsorSearch" placeholder="جستجوی نام، تلفن..." oninput="renderSponsors()">
+          </div>
+        </div>
+        <div id="sponsorsList"></div>
+      </div>
+
+      <!-- ── Grades ── -->
+      <div class="page" id="page-grades">
+        <div class="sectionTitle">
+          <h2>📊 ثبت نمرات</h2>
+          <button class="btn btn-primary btn-sm" onclick="openAddGrade()" id="addGradeBtn">+ افزودن</button>
+        </div>
+        <div class="filterBar">
+          <div class="searchInput">
+            <span class="searchIcon">🔍</span>
+            <input type="search" id="gradeSearch" placeholder="نام یتیم یا درس..." oninput="renderGrades()">
+          </div>
+          <select style="padding:11px 12px;border:2px solid var(--border);border-radius:var(--radius-sm);font-family:var(--font);font-size:13px;background:white;outline:none;direction:rtl" id="gradePeriodFilter" onchange="renderGrades()">
+            <option value="">همه دوره‌ها</option>
+            <option value="1">ترم اول</option>
+            <option value="2">ترم دوم</option>
+            <option value="3">تابستان</option>
+          </select>
+        </div>
+        <div id="gradesList"></div>
+      </div>
+
+      <!-- ── Library ── -->
+      <div class="page" id="page-library">
+        <div class="sectionTitle">
+          <h2>📚 کتابخانه</h2>
+          <button class="btn btn-primary btn-sm" onclick="openAddBook()" id="addBookBtn">+ افزودن</button>
+        </div>
+        <div class="filterBar">
+          <div class="searchInput">
+            <span class="searchIcon">🔍</span>
+            <input type="search" id="bookSearch" placeholder="نام کتاب یا نویسنده..." oninput="renderBooks()">
+          </div>
+          <select style="padding:11px 12px;border:2px solid var(--border);border-radius:var(--radius-sm);font-family:var(--font);font-size:13px;background:white;outline:none;direction:rtl" id="bookStatusFilter" onchange="renderBooks()">
+            <option value="">همه وضعیت‌ها</option>
+            <option value="available">موجود</option>
+            <option value="borrowed">امانت داده شده</option>
+          </select>
+        </div>
+        <div id="booksList" class="bookGrid"></div>
+      </div>
+
+      <!-- ── Reports ── -->
+      <div class="page" id="page-reports">
+        <div class="sectionTitle"><h2>📋 گزارش‌ها</h2></div>
+
+        <div class="reportCard" onclick="exportData()">
+          <div class="reportIcon" style="background:#e0f4ec">📥</div>
+          <div>
+            <div style="font-weight:700;margin-bottom:4px">خروجی کامل داده‌ها</div>
+            <div style="font-size:13px;color:var(--text-muted)">دریافت فایل JSON از تمام اطلاعات سیستم</div>
+          </div>
+        </div>
+        <div class="reportCard" onclick="importDataClick()">
+          <div class="reportIcon" style="background:#e0ecf9">📤</div>
+          <div>
+            <div style="font-weight:700;margin-bottom:4px">ورودی داده</div>
+            <div style="font-size:13px;color:var(--text-muted)">بارگذاری فایل JSON پشتیبان</div>
+          </div>
+        </div>
+        <div class="reportCard" onclick="generateOrphanReport()">
+          <div class="reportIcon" style="background:#fff4d0">📊</div>
+          <div>
+            <div style="font-weight:700;margin-bottom:4px">گزارش یتیمان</div>
+            <div style="font-size:13px;color:var(--text-muted)">آمار و وضعیت کلی یتیمان</div>
+          </div>
+        </div>
+        <div class="reportCard" onclick="generateGradeReport()">
+          <div class="reportIcon" style="background:#fde8e8">🎓</div>
+          <div>
+            <div style="font-weight:700;margin-bottom:4px">گزارش تحصیلی</div>
+            <div style="font-size:13px;color:var(--text-muted)">میانگین نمرات و وضعیت تحصیلی</div>
+          </div>
+        </div>
+        <div class="reportCard" onclick="generateSponsorReport()">
+          <div class="reportIcon" style="background:#f3e5f5">🤝</div>
+          <div>
+            <div style="font-weight:700;margin-bottom:4px">گزارش کفالت</div>
+            <div style="font-size:13px;color:var(--text-muted)">وضعیت کفلا و یتیمان تحت کفالت</div>
+          </div>
+        </div>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+
+        <!-- Report Output -->
+        <div id="reportOutput" style="display:none;margin-top:20px"></div>
+      </div>
+
+      <!-- ── Users ── -->
+      <div class="page" id="page-users">
+        <div class="sectionTitle">
+          <h2>👥 مدیریت کاربران</h2>
+          <button class="btn btn-primary btn-sm" onclick="openAddUser()">+ افزودن</button>
+        </div>
+        <div id="usersList"></div>
+      </div>
+
+      <!-- ── Settings ── -->
+      <div class="page" id="page-settings">
+        <div class="sectionTitle"><h2>⚙️ تنظیمات</h2></div>
+
+        <div class="card" style="margin-bottom:16px">
+          <div class="cardHeader"><div class="cardTitle">👤 اطلاعات حساب کاربری</div></div>
+          <div class="cardBody">
+            <div class="infoRow">
+              <div class="infoLabel">نام کاربری</div>
+              <div class="infoValue" id="settingUsername">—</div>
+            </div>
+            <div class="infoRow">
+              <div class="infoLabel">نام کامل</div>
+              <div class="infoValue" id="settingFullname">—</div>
+            </div>
+            <div class="infoRow">
+              <div class="infoLabel">نقش</div>
+              <div class="infoValue" id="settingRole">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <div class="cardHeader"><div class="cardTitle">🔐 تغییر رمز عبور</div></div>
+          <div class="cardBody">
+            <div class="formGroup">
+              <label>رمز عبور فعلی</label>
+              <input type="password" id="oldPassword" placeholder="رمز عبور فعلی">
+            </div>
+            <div class="formGroup">
+              <label>رمز عبور جدید</label>
+              <input type="password" id="newPassword" placeholder="رمز عبور جدید">
+            </div>
+            <div class="formGroup">
+              <label>تکرار رمز عبور جدید</label>
+              <input type="password" id="newPassword2" placeholder="تکرار رمز عبور جدید">
+            </div>
+            <button class="btn btn-primary" onclick="changePassword()">ذخیره رمز جدید</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="cardHeader"><div class="cardTitle">🔄 همگام‌سازی</div></div>
+          <div class="cardBody">
+            <p style="font-size:14px;color:var(--text-muted);margin-bottom:14px">آخرین همگام‌سازی با سرور را انجام دهید</p>
+            <button class="btn btn-outline" onclick="syncNow()">🔄 همگام‌سازی اکنون</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Nav (mobile) -->
+  <div class="bottomNav">
+    <div class="bottomNavInner">
+      <div class="bottomNavItem active" data-page="dashboard" onclick="navigate('dashboard')">
+        <span class="navIcon">🏠</span>
+        <span>خانه</span>
+      </div>
+      <div class="bottomNavItem" data-page="orphans" onclick="navigate('orphans')">
+        <span class="navIcon">👶</span>
+        <span>یتیمان</span>
+      </div>
+      <div class="bottomNavItem" data-page="sponsors" onclick="navigate('sponsors')">
+        <span class="navIcon">🤝</span>
+        <span>کفلا</span>
+      </div>
+      <div class="bottomNavItem" data-page="grades" onclick="navigate('grades')">
+        <span class="navIcon">📊</span>
+        <span>نمرات</span>
+      </div>
+      <div class="bottomNavMore" onclick="toggleMoreMenu()">
+        <span class="navIcon">⋯</span>
+        <span>بیشتر</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- More Menu (mobile) -->
+  <div class="moreMenuOverlay" id="moreMenuOverlay" onclick="closeMoreMenu()"></div>
+  <div class="moreMenu" id="moreMenu">
+    <div class="moreMenuGrid">
+      <div class="moreMenuItem" data-page="library" onclick="navigate('library');closeMoreMenu()">
+        <span class="navIcon">📚</span>
+        <span>کتابخانه</span>
+      </div>
+      <div class="moreMenuItem" data-page="reports" onclick="navigate('reports');closeMoreMenu()">
+        <span class="navIcon">📋</span>
+        <span>گزارش‌ها</span>
+      </div>
+      <div class="moreMenuItem" data-page="users" id="moreUsers" onclick="navigate('users');closeMoreMenu()" style="display:none">
+        <span class="navIcon">👥</span>
+        <span>کاربران</span>
+      </div>
+      <div class="moreMenuItem" data-page="settings" onclick="navigate('settings');closeMoreMenu()">
+        <span class="navIcon">⚙️</span>
+        <span>تنظیمات</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ─── Modals ──────────────────────────────────────────────────── -->
+
+<!-- Orphan Modal -->
+<div class="modalOverlay" id="orphanModal">
+  <div class="modal">
+    <div class="modalHandle"></div>
+    <div class="modalHeader">
+      <h3 id="orphanModalTitle">افزودن یتیم</h3>
+      <button class="btn btn-ghost btn-icon" onclick="closeModal('orphanModal')">✕</button>
+    </div>
+    <div class="modalBody">
+      <input type="hidden" id="orphanId">
+      <div class="photoUpload" onclick="document.getElementById('orphanPhotoInput').click()" id="orphanPhotoArea">
+        <span class="uploadIcon">📸</span>
+        <p>برای افزودن عکس کلیک کنید</p>
+      </div>
+      <input type="file" id="orphanPhotoInput" accept="image/*" style="display:none" onchange="previewOrphanPhoto(event)">
+      <br>
+      <div class="formGrid">
+        <div class="formGroup">
+          <label>نام</label>
+          <input type="text" id="orphanFirstName" placeholder="نام">
+        </div>
+        <div class="formGroup">
+          <label>نام خانوادگی</label>
+          <input type="text" id="orphanLastName" placeholder="نام خانوادگی">
+        </div>
+        <div class="formGroup">
+          <label>تاریخ تولد</label>
+          <input type="text" id="orphanDob" placeholder="۱۴۰۰/۰۱/۰۱">
+        </div>
+        <div class="formGroup">
+          <label>جنسیت</label>
+          <select id="orphanGender">
+            <option value="male">پسر</option>
+            <option value="female">دختر</option>
+          </select>
+        </div>
+        <div class="formGroup">
+          <label>کد یتیم</label>
+          <input type="text" id="orphanCode" placeholder="کد منحصربه‌فرد">
+        </div>
+        <div class="formGroup">
+          <label>منطقه</label>
+          <input type="text" id="orphanRegion" placeholder="منطقه سکونت">
+        </div>
+        <div class="formGroup">
+          <label>سطح تحصیلی</label>
+          <select id="orphanEducation">
+            <option value="">انتخاب کنید</option>
+            <option value="preschool">پیش‌دبستانی</option>
+            <option value="primary">ابتدایی</option>
+            <option value="middle">راهنمایی</option>
+            <option value="high">دبیرستان</option>
+            <option value="university">دانشگاه</option>
+          </select>
+        </div>
+        <div class="formGroup">
+          <label>وضعیت</label>
+          <select id="orphanStatus">
+            <option value="active">فعال</option>
+            <option value="inactive">غیرفعال</option>
+          </select>
+        </div>
+        <div class="formGroup full">
+          <label>نام مادر</label>
+          <input type="text" id="orphanMotherName" placeholder="نام و نام خانوادگی مادر">
+        </div>
+        <div class="formGroup full">
+          <label>آدرس</label>
+          <textarea id="orphanAddress" placeholder="آدرس کامل" rows="2"></textarea>
+        </div>
+        <div class="formGroup full">
+          <label>کفیل (اختیاری)</label>
+          <select id="orphanSponsorId">
+            <option value="">بدون کفیل</option>
+          </select>
+        </div>
+        <div class="formGroup full">
+          <label>توضیحات</label>
+          <textarea id="orphanNotes" placeholder="توضیحات اضافه" rows="2"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modalFooter">
+      <button class="btn btn-primary" onclick="saveOrphan()">💾 ذخیره</button>
+      <button class="btn btn-ghost" onclick="closeModal('orphanModal')">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<!-- Sponsor Modal -->
+<div class="modalOverlay" id="sponsorModal">
+  <div class="modal">
+    <div class="modalHandle"></div>
+    <div class="modalHeader">
+      <h3 id="sponsorModalTitle">افزودن کفیل</h3>
+      <button class="btn btn-ghost btn-icon" onclick="closeModal('sponsorModal')">✕</button>
+    </div>
+    <div class="modalBody">
+      <input type="hidden" id="sponsorId">
+      <div class="formGrid">
+        <div class="formGroup">
+          <label>نام</label>
+          <input type="text" id="sponsorFirstName" placeholder="نام">
+        </div>
+        <div class="formGroup">
+          <label>نام خانوادگی</label>
+          <input type="text" id="sponsorLastName" placeholder="نام خانوادگی">
+        </div>
+        <div class="formGroup">
+          <label>تلفن</label>
+          <input type="tel" id="sponsorPhone" placeholder="شماره تلفن" inputmode="tel">
+        </div>
+        <div class="formGroup">
+          <label>نوع کفالت</label>
+          <select id="sponsorType">
+            <option value="individual">فردی</option>
+            <option value="family">خانوادگی</option>
+            <option value="organization">سازمانی</option>
+          </select>
+        </div>
+        <div class="formGroup full">
+          <label>آدرس</label>
+          <textarea id="sponsorAddress" placeholder="آدرس کفیل" rows="2"></textarea>
+        </div>
+        <div class="formGroup full">
+          <label>توضیحات</label>
+          <textarea id="sponsorNotes" placeholder="توضیحات اضافه" rows="2"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modalFooter">
+      <button class="btn btn-primary" onclick="saveSponsor()">💾 ذخیره</button>
+      <button class="btn btn-ghost" onclick="closeModal('sponsorModal')">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<!-- Grade Modal -->
+<div class="modalOverlay" id="gradeModal">
+  <div class="modal">
+    <div class="modalHandle"></div>
+    <div class="modalHeader">
+      <h3 id="gradeModalTitle">ثبت نمره</h3>
+      <button class="btn btn-ghost btn-icon" onclick="closeModal('gradeModal')">✕</button>
+    </div>
+    <div class="modalBody">
+      <input type="hidden" id="gradeId">
+      <div class="formGrid">
+        <div class="formGroup full">
+          <label>یتیم</label>
+          <select id="gradeOrphanId">
+            <option value="">انتخاب یتیم...</option>
+          </select>
+        </div>
+        <div class="formGroup">
+          <label>درس</label>
+          <input type="text" id="gradeSubject" placeholder="نام درس">
+        </div>
+        <div class="formGroup">
+          <label>نمره (از ۱۰۰)</label>
+          <input type="number" id="gradeScore" placeholder="نمره" min="0" max="100" inputmode="numeric">
+        </div>
+        <div class="formGroup">
+          <label>دوره</label>
+          <select id="gradePeriod">
+            <option value="1">ترم اول</option>
+            <option value="2">ترم دوم</option>
+            <option value="3">تابستان</option>
+          </select>
+        </div>
+        <div class="formGroup">
+          <label>سال تحصیلی</label>
+          <input type="text" id="gradeYear" placeholder="۱۴۰۳">
+        </div>
+        <div class="formGroup full">
+          <label>توضیحات</label>
+          <textarea id="gradeNotes" placeholder="توضیحات اضافه" rows="2"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modalFooter">
+      <button class="btn btn-primary" onclick="saveGrade()">💾 ذخیره</button>
+      <button class="btn btn-ghost" onclick="closeModal('gradeModal')">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<!-- Book Modal -->
+<div class="modalOverlay" id="bookModal">
+  <div class="modal">
+    <div class="modalHandle"></div>
+    <div class="modalHeader">
+      <h3 id="bookModalTitle">افزودن کتاب</h3>
+      <button class="btn btn-ghost btn-icon" onclick="closeModal('bookModal')">✕</button>
+    </div>
+    <div class="modalBody">
+      <input type="hidden" id="bookId">
+      <div class="formGrid">
+        <div class="formGroup full">
+          <label>عنوان کتاب</label>
+          <input type="text" id="bookTitle" placeholder="نام کتاب">
+        </div>
+        <div class="formGroup">
+          <label>نویسنده</label>
+          <input type="text" id="bookAuthor" placeholder="نام نویسنده">
+        </div>
+        <div class="formGroup">
+          <label>موضوع</label>
+          <input type="text" id="bookCategory" placeholder="موضوع کتاب">
+        </div>
+        <div class="formGroup">
+          <label>تعداد موجود</label>
+          <input type="number" id="bookQty" placeholder="تعداد" min="1" inputmode="numeric">
+        </div>
+        <div class="formGroup">
+          <label>وضعیت</label>
+          <select id="bookStatus">
+            <option value="available">موجود</option>
+            <option value="borrowed">امانت داده شده</option>
+          </select>
+        </div>
+        <div class="formGroup full">
+          <label>امانت‌گیرنده (اگر امانت)</label>
+          <select id="bookBorrower">
+            <option value="">انتخاب کنید...</option>
+          </select>
+        </div>
+        <div class="formGroup full">
+          <label>توضیحات</label>
+          <textarea id="bookNotes" placeholder="توضیحات" rows="2"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modalFooter">
+      <button class="btn btn-primary" onclick="saveBook()">💾 ذخیره</button>
+      <button class="btn btn-ghost" onclick="closeModal('bookModal')">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<!-- User Modal -->
+<div class="modalOverlay" id="userModal">
+  <div class="modal">
+    <div class="modalHandle"></div>
+    <div class="modalHeader">
+      <h3 id="userModalTitle">افزودن کاربر</h3>
+      <button class="btn btn-ghost btn-icon" onclick="closeModal('userModal')">✕</button>
+    </div>
+    <div class="modalBody">
+      <input type="hidden" id="userId">
+      <div class="formGrid">
+        <div class="formGroup">
+          <label>نام کاربری</label>
+          <input type="text" id="userUsername" placeholder="username">
+        </div>
+        <div class="formGroup">
+          <label>رمز عبور</label>
+          <input type="password" id="userPassword" placeholder="رمز عبور">
+        </div>
+        <div class="formGroup full">
+          <label>نام کامل</label>
+          <input type="text" id="userFullname" placeholder="نام و نام خانوادگی">
+        </div>
+        <div class="formGroup full">
+          <label>نقش</label>
+          <select id="userRole">
+            <option value="viewer">مشاهده‌گر</option>
+            <option value="editor">ویرایشگر</option>
+            <option value="admin">مدیر کل</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modalFooter">
+      <button class="btn btn-primary" onclick="saveUser()">💾 ذخیره</button>
+      <button class="btn btn-ghost" onclick="closeModal('userModal')">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="modalOverlay" id="confirmModal">
+  <div class="modal" style="border-radius:var(--radius-lg)">
+    <div class="modalHandle"></div>
+    <div class="modalBody" style="padding:28px 24px">
+      <div class="confirmDialog">
+        <div class="confirmIcon" id="confirmIcon">🗑️</div>
+        <h3 id="confirmTitle">حذف رکورد</h3>
+        <p id="confirmMsg">آیا مطمئن هستید؟</p>
+        <div class="confirmBtns">
+          <button class="btn btn-danger" id="confirmOkBtn">تأیید</button>
+          <button class="btn btn-ghost" onclick="closeModal('confirmModal')">انصراف</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Detail Modal -->
+<div class="modalOverlay" id="detailModal">
+  <div class="modal">
+    <div class="modalHandle"></div>
+    <div id="detailContent"></div>
+    <div class="modalFooter">
+      <button class="btn btn-ghost" onclick="closeModal('detailModal')">بستن</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toastContainer" id="toastContainer"></div>
+
+<!-- ─── Script ──────────────────────────────────────────────────── -->
+<script>
+/* ============================================================
+   STATE
+   ============================================================ */
+let STATE = {
+  token: null,
+  user: null,
+  orphans: [],
+  sponsors: [],
+  grades: [],
+  books: [],
+  users: [],
+  offline: false,
+  currentPage: 'dashboard',
+  orphanPhotos: {}  // stored in IndexedDB
+};
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $ = id => document.getElementById(id);
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function today() {
+  const d = new Date();
+  return `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`;
+}
+function persianDate(dateStr) {
+  if (!dateStr) return '—';
+  return dateStr;
+}
+function truncate(str, n=20) { return str && str.length > n ? str.slice(0,n)+'...' : (str||'—'); }
+
+/* ============================================================
+   IndexedDB for photos
+   ============================================================ */
+let photoDB;
+function openPhotoDB() {
+  return new Promise((res, rej) => {
+    const req = indexedDB.open('orphan_photos', 1);
+    req.onupgradeneeded = e => e.target.result.createObjectStore('photos', { keyPath: 'id' });
+    req.onsuccess = e => { photoDB = e.target.result; res(); };
+    req.onerror = () => rej();
+  });
+}
+async function savePhoto(id, data) {
+  if (!photoDB) return;
+  const tx = photoDB.transaction('photos', 'readwrite');
+  tx.objectStore('photos').put({ id, data });
+}
+async function getPhoto(id) {
+  if (!photoDB) return null;
+  return new Promise(res => {
+    const tx = photoDB.transaction('photos', 'readonly');
+    const req = tx.objectStore('photos').get(id);
+    req.onsuccess = () => res(req.result?.data || null);
+    req.onerror = () => res(null);
+  });
+}
+
+/* ============================================================
+   API
+   ============================================================ */
+const BASE = '';
+async function api(method, path, body) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (STATE.token) headers['Authorization'] = 'Bearer ' + STATE.token;
+  try {
+    const r = await fetch(BASE + path, { method, headers, body: body ? JSON.stringify(body) : undefined });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || 'خطای سرور');
+    return data;
+  } catch(e) {
+    if (e.message === 'Failed to fetch') { STATE.offline = true; updateOfflineBanner(); }
+    throw e;
+  }
+}
+
+/* ============================================================
+   STORAGE (localStorage)
+   ============================================================ */
+function lsGet(key) {
+  try { const v = localStorage.getItem('oms_'+key); return v ? JSON.parse(v) : null; } catch { return null; }
+}
+function lsSet(key, val) {
+  try { localStorage.setItem('oms_'+key, JSON.stringify(val)); } catch {}
+}
+
+/* ============================================================
+   SYNC
+   ============================================================ */
+function setSyncStatus(status) {
+  const dot = $('syncDot'), dot2 = $('syncDot2'), txt = $('syncText');
+  dot.className = 'syncDot ' + status;
+  dot2.className = 'syncDot ' + status;
+  const map = { synced: 'همگام‌سازی شده', syncing: 'در حال همگام‌سازی...', error: 'خطای ارتباط' };
+  if (txt) txt.textContent = map[status] || '';
+}
+
+async function syncFromServer() {
+  setSyncStatus('syncing');
+  try {
+    const data = await api('GET', '/api/sync');
+    if (data.oms_orphans)  { STATE.orphans  = data.oms_orphans;  lsSet('orphans',  STATE.orphans); }
+    if (data.oms_sponsors) { STATE.sponsors = data.oms_sponsors; lsSet('sponsors', STATE.sponsors); }
+    if (data.oms_grades)   { STATE.grades   = data.oms_grades;   lsSet('grades',   STATE.grades); }
+    if (data.oms_books)    { STATE.books    = data.oms_books;    lsSet('books',    STATE.books); }
+    if (data.oms_users)    { STATE.users    = data.oms_users;    lsSet('users',    STATE.users); }
+    setSyncStatus('synced');
+    STATE.offline = false;
+    updateOfflineBanner();
+  } catch {
+    setSyncStatus('error');
+    loadFromLS();
+  }
+}
+
+function loadFromLS() {
+  STATE.orphans  = lsGet('orphans')  || [];
+  STATE.sponsors = lsGet('sponsors') || [];
+  STATE.grades   = lsGet('grades')   || [];
+  STATE.books    = lsGet('books')    || [];
+  STATE.users    = lsGet('users')    || [];
+}
+
+async function saveKey(key, val) {
+  lsSet(key, val);
+  setSyncStatus('syncing');
+  try {
+    await api('POST', '/api/sync', { key: 'oms_'+key, data: val });
+    setSyncStatus('synced');
+  } catch {
+    setSyncStatus('error');
+  }
+}
+
+async function syncNow() {
+  showToast('🔄 در حال همگام‌سازی...', 'info');
+  await syncFromServer();
+  refreshCurrentPage();
+  showToast('✅ همگام‌سازی انجام شد', 'success');
+}
+
+/* ============================================================
+   LOGIN / LOGOUT
+   ============================================================ */
+async function doLogin() {
+  const username = $('loginUsername').value.trim();
+  const password = $('loginPassword').value.trim();
+  if (!username || !password) { showLoginError('لطفاً نام کاربری و رمز عبور را وارد کنید'); return; }
+
+  const btn = $('loginBtn');
+  btn.textContent = 'در حال ورود...';
+  btn.disabled = true;
+
+  try {
+    const data = await api('POST', '/api/login', { username, password });
+    STATE.token = data.token;
+    STATE.user  = data.user;
+    lsSet('token', STATE.token);
+    lsSet('user', STATE.user);
+    await syncFromServer();
+    initApp();
+  } catch(e) {
+    showLoginError(e.message || 'خطا در ورود');
+  } finally {
+    btn.textContent = 'ورود به سیستم';
+    btn.disabled = false;
+  }
+}
+
+function showLoginError(msg) {
+  $('loginError').style.display = 'block';
+  $('loginErrorMsg').textContent = msg;
+}
+
+function doLogout() {
+  STATE.token = null; STATE.user = null;
+  lsSet('token', null); lsSet('user', null);
+  $('app').style.display = 'none';
+  $('loginPage').style.display = 'flex';
+  $('loginPassword').value = '';
+}
+
+/* ============================================================
+   APP INIT
+   ============================================================ */
+function initApp() {
+  $('loginPage').style.display = 'none';
+  $('app').style.display = 'block';
+
+  const u = STATE.user;
+  $('sidebarUserName').textContent = u.fullName || u.username;
+  $('sidebarUserRole').textContent = roleLabel(u.role);
+  $('welcomeName').textContent = u.fullName ? u.fullName.split(' ')[0] : u.username;
+  $('settingUsername').textContent = u.username;
+  $('settingFullname').textContent = u.fullName || '—';
+  $('settingRole').textContent = roleLabel(u.role);
+
+  // Show/hide admin items
+  const isAdmin = u.role === 'admin';
+  const isEditor = u.role === 'editor' || isAdmin;
+  $('navUsers').style.display = isAdmin ? 'flex' : 'none';
+  $('moreUsers').style.display = isAdmin ? 'flex' : 'none';
+
+  // Hide add buttons for viewer
+  if (!isEditor) {
+    ['addOrphanBtn','addSponsorBtn','addGradeBtn','addBookBtn'].forEach(id => {
+      const el = $(id); if (el) el.style.display = 'none';
+    });
+  }
+
+  const now = new Date();
+  const days = ['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنج‌شنبه','جمعه','شنبه'];
+  $('welcomeDate').textContent = days[now.getDay()] + ' — ' + today();
+
+  navigate('dashboard');
+  updateOfflineBanner();
+}
+
+function roleLabel(role) {
+  return { admin: 'مدیر کل', editor: 'ویرایشگر', viewer: 'مشاهده‌گر' }[role] || role;
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+function navigate(page) {
+  STATE.currentPage = page;
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const pg = $('page-'+page);
+  if (pg) pg.classList.add('active');
+
+  const titles = {
+    dashboard: 'داشبورد', orphans: 'یتیمان', sponsors: 'کفلا',
+    grades: 'نمرات', library: 'کتابخانه', reports: 'گزارش‌ها',
+    users: 'کاربران', settings: 'تنظیمات'
+  };
+  $('pageTitle').textContent = titles[page] || page;
+
+  // sidebar
+  document.querySelectorAll('.navItem').forEach(n => {
+    n.classList.toggle('active', n.dataset.page === page);
+  });
+  // bottom nav
+  document.querySelectorAll('.bottomNavItem').forEach(n => {
+    n.classList.toggle('active', n.dataset.page === page);
+  });
+  // more menu
+  document.querySelectorAll('.moreMenuItem').forEach(n => {
+    n.classList.toggle('active', n.dataset.page === page);
+  });
+
+  closeSidebar();
+  refreshCurrentPage();
+}
+
+function refreshCurrentPage() {
+  const p = STATE.currentPage;
+  if      (p === 'dashboard') renderDashboard();
+  else if (p === 'orphans')   renderOrphans();
+  else if (p === 'sponsors')  renderSponsors();
+  else if (p === 'grades')    renderGrades();
+  else if (p === 'library')   renderBooks();
+  else if (p === 'users')     renderUsers();
+}
+
+/* ============================================================
+   SIDEBAR / MENUS
+   ============================================================ */
+function toggleSidebar() {
+  $('sidebar').classList.toggle('open');
+  $('sidebarOverlay').classList.toggle('visible');
+}
+function closeSidebar() {
+  $('sidebar').classList.remove('open');
+  $('sidebarOverlay').classList.remove('visible');
+}
+function toggleMoreMenu() {
+  $('moreMenu').classList.toggle('visible');
+  $('moreMenuOverlay').classList.toggle('visible');
+}
+function closeMoreMenu() {
+  $('moreMenu').classList.remove('visible');
+  $('moreMenuOverlay').classList.remove('visible');
+}
+function updateOfflineBanner() {
+  $('offlineBanner').classList.toggle('show', STATE.offline);
+}
+
+/* ============================================================
+   MODALS
+   ============================================================ */
+function openModal(id) { $(id).classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal(id) { $(id).classList.remove('open'); document.body.style.overflow=''; }
+function confirm(icon, title, msg, cb) {
+  $('confirmIcon').textContent = icon;
+  $('confirmTitle').textContent = title;
+  $('confirmMsg').textContent = msg;
+  $('confirmOkBtn').onclick = () => { closeModal('confirmModal'); cb(); };
+  openModal('confirmModal');
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+function showToast(msg, type='success') {
+  const icons = { success:'✅', error:'❌', warning:'⚠️', info:'ℹ️' };
+  const t = document.createElement('div');
+  t.className = 'toast ' + type;
+  t.innerHTML = `<span class="toastIcon">${icons[type]||'ℹ️'}</span><span>${msg}</span>`;
+  $('toastContainer').appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+async function renderDashboard() {
+  $('statOrphans').textContent  = STATE.orphans.length;
+  $('statSponsors').textContent = STATE.sponsors.filter(s=>s.active!==false).length;
+  $('statBooks').textContent    = STATE.books.length;
+  $('statGrades').textContent   = STATE.grades.length;
+
+  // Recent orphans
+  const ro = $('recentOrphans');
+  const recentO = [...STATE.orphans].slice(-5).reverse();
+  if (!recentO.length) {
+    ro.innerHTML = '<div class="emptyState"><div class="emptyIcon">👶</div><p>هنوز یتیمی ثبت نشده</p></div>';
+  } else {
+    ro.innerHTML = recentO.map(o => `
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)">
+        <div class="avatar">${(o.firstName||'?')[0]}</div>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:14px">${o.firstName||''} ${o.lastName||''}</div>
+          <div style="font-size:12px;color:var(--text-muted)">${o.region||'—'} · ${educationLabel(o.education)}</div>
+        </div>
+        <span class="badge ${o.status==='active'?'badge-green':'badge-gray'}">${o.status==='active'?'فعال':'غیرفعال'}</span>
+      </div>
+    `).join('');
+  }
+
+  // Recent sponsors
+  const rs = $('recentSponsors');
+  const recentS = [...STATE.sponsors].slice(-5).reverse();
+  if (!recentS.length) {
+    rs.innerHTML = '<div class="emptyState"><div class="emptyIcon">🤝</div><p>هنوز کفیلی ثبت نشده</p></div>';
+  } else {
+    rs.innerHTML = recentS.map(s => `
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)">
+        <div class="avatar" style="background:linear-gradient(135deg,var(--secondary),var(--secondary-light));color:#3d2800">${(s.firstName||'?')[0]}</div>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:14px">${s.firstName||''} ${s.lastName||''}</div>
+          <div style="font-size:12px;color:var(--text-muted)">${sponsorTypeLabel(s.type)} · ${s.phone||'—'}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+/* ============================================================
+   ORPHANS
+   ============================================================ */
+function educationLabel(v) {
+  return { preschool:'پیش‌دبستانی', primary:'ابتدایی', middle:'راهنمایی', high:'دبیرستان', university:'دانشگاه' }[v] || v || '—';
+}
+function genderLabel(v) { return { male:'پسر', female:'دختر' }[v] || v || '—'; }
+
+function renderOrphans() {
+  const q = ($('orphanSearch')?.value||'').toLowerCase();
+  const f = $('orphanFilter')?.value || '';
+  let list = STATE.orphans.filter(o => {
+    if (f && o.status !== f) return false;
+    if (q) {
+      const s = (o.firstName+' '+o.lastName+' '+(o.code||'')+' '+(o.region||'')).toLowerCase();
+      if (!s.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const el = $('orphansList');
+  if (!list.length) {
+    el.innerHTML = `<div class="emptyState"><div class="emptyIcon">👶</div><h3>یتیمی یافت نشد</h3><p>جستجو را تغییر دهید یا یتیم جدید اضافه کنید</p></div>`;
+    return;
+  }
+  el.innerHTML = `
+    <div class="tableWrap">
+      <table>
+        <thead><tr>
+          <th>نام</th><th>کد</th><th>منطقه</th><th>تحصیل</th><th>وضعیت</th><th>عملیات</th>
+        </tr></thead>
+        <tbody>${list.map(o => `
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:10px">
+                <div class="avatar">${(o.firstName||'?')[0]}</div>
+                <div>
+                  <div style="font-weight:600">${o.firstName||''} ${o.lastName||''}</div>
+                  <div style="font-size:11px;color:var(--text-muted)">${genderLabel(o.gender)}</div>
+                </div>
+              </div>
+            </td>
+            <td>${o.code||'—'}</td>
+            <td>${o.region||'—'}</td>
+            <td>${educationLabel(o.education)}</td>
+            <td><span class="badge ${o.status==='active'?'badge-green':'badge-gray'}">${o.status==='active'?'فعال':'غیرفعال'}</span></td>
+            <td>
+              <div style="display:flex;gap:6px">
+                <button class="btn btn-sm btn-outline" onclick="viewOrphan('${o.id}')">👁</button>
+                ${canEdit()?`<button class="btn btn-sm" style="background:#f0f4f2" onclick="editOrphan('${o.id}')">✏️</button>
+                <button class="btn btn-sm btn-danger" onclick="deleteOrphan('${o.id}')">🗑</button>`:''}
+              </div>
+            </td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function canEdit() { return STATE.user && STATE.user.role !== 'viewer'; }
+
+function openAddOrphan() {
+  $('orphanModalTitle').textContent = 'افزودن یتیم';
+  $('orphanId').value = '';
+  ['orphanFirstName','orphanLastName','orphanDob','orphanCode','orphanRegion',
+   'orphanMotherName','orphanAddress','orphanNotes'].forEach(id => $(id).value = '');
+  $('orphanGender').value = 'male';
+  $('orphanEducation').value = '';
+  $('orphanStatus').value = 'active';
+  $('orphanPhotoArea').innerHTML = '<span class="uploadIcon">📸</span><p>برای افزودن عکس کلیک کنید</p>';
+
+  // Populate sponsor dropdown
+  const sel = $('orphanSponsorId');
+  sel.innerHTML = '<option value="">بدون کفیل</option>' +
+    STATE.sponsors.map(s => `<option value="${s.id}">${s.firstName} ${s.lastName}</option>`).join('');
+  openModal('orphanModal');
+}
+
+function editOrphan(id) {
+  const o = STATE.orphans.find(x => x.id === id);
+  if (!o) return;
+  $('orphanModalTitle').textContent = 'ویرایش یتیم';
+  $('orphanId').value = id;
+  $('orphanFirstName').value = o.firstName||'';
+  $('orphanLastName').value  = o.lastName||'';
+  $('orphanDob').value       = o.dob||'';
+  $('orphanCode').value      = o.code||'';
+  $('orphanRegion').value    = o.region||'';
+  $('orphanMotherName').value= o.motherName||'';
+  $('orphanAddress').value   = o.address||'';
+  $('orphanNotes').value     = o.notes||'';
+  $('orphanGender').value    = o.gender||'male';
+  $('orphanEducation').value = o.education||'';
+  $('orphanStatus').value    = o.status||'active';
+
+  const sel = $('orphanSponsorId');
+  sel.innerHTML = '<option value="">بدون کفیل</option>' +
+    STATE.sponsors.map(s => `<option value="${s.id}" ${s.id===o.sponsorId?'selected':''}>${s.firstName} ${s.lastName}</option>`).join('');
+
+  // Show photo
+  getPhoto(id).then(data => {
+    if (data) {
+      $('orphanPhotoArea').innerHTML = `<img src="${data}" class="photoPreview">`;
+    }
+  });
+  openModal('orphanModal');
+}
+
+async function saveOrphan() {
+  const fn = $('orphanFirstName').value.trim();
+  const ln = $('orphanLastName').value.trim();
+  if (!fn || !ln) { showToast('نام و نام خانوادگی الزامی است', 'error'); return; }
+
+  const id = $('orphanId').value || uid();
+  const orphan = {
+    id, firstName:fn, lastName:ln, dob:$('orphanDob').value,
+    gender:$('orphanGender').value, code:$('orphanCode').value,
+    region:$('orphanRegion').value, education:$('orphanEducation').value,
+    status:$('orphanStatus').value, motherName:$('orphanMotherName').value,
+    address:$('orphanAddress').value, notes:$('orphanNotes').value,
+    sponsorId:$('orphanSponsorId').value, createdAt: $('orphanId').value ? undefined : today()
+  };
+  if (!$('orphanId').value) orphan.createdAt = today();
+
+  const idx = STATE.orphans.findIndex(x => x.id === id);
+  if (idx >= 0) STATE.orphans[idx] = {...STATE.orphans[idx], ...orphan};
+  else STATE.orphans.push(orphan);
+
+  await saveKey('orphans', STATE.orphans);
+  closeModal('orphanModal');
+  renderOrphans();
+  showToast('✅ یتیم با موفقیت ذخیره شد');
+}
+
+function deleteOrphan(id) {
+  const o = STATE.orphans.find(x => x.id === id);
+  confirm('🗑️', 'حذف یتیم', `آیا از حذف "${o?.firstName} ${o?.lastName}" مطمئنید؟`, async () => {
+    STATE.orphans = STATE.orphans.filter(x => x.id !== id);
+    await saveKey('orphans', STATE.orphans);
+    renderOrphans();
+    renderDashboard();
+    showToast('✅ یتیم حذف شد');
+  });
+}
+
+async function viewOrphan(id) {
+  const o = STATE.orphans.find(x => x.id === id);
+  if (!o) return;
+  const sponsor = STATE.sponsors.find(s => s.id === o.sponsorId);
+  const orphanGrades = STATE.grades.filter(g => g.orphanId === id);
+  const avg = orphanGrades.length ? Math.round(orphanGrades.reduce((a,g) => a+Number(g.score||0),0)/orphanGrades.length) : null;
+  const photo = await getPhoto(id);
+
+  $('detailContent').innerHTML = `
+    <div class="orphanDetailHeader">
+      <div class="orphanDetailAvatar">
+        ${photo ? `<img src="${photo}" alt="عکس">` : (o.firstName||'?')[0]}
+      </div>
+      <div>
+        <div class="orphanDetailName">${o.firstName||''} ${o.lastName||''}</div>
+        <div class="orphanDetailMeta">${genderLabel(o.gender)} · ${o.dob||'—'}</div>
+      </div>
+    </div>
+    <div class="modalBody" style="padding:16px 20px">
+      <div class="infoRow"><div class="infoLabel">کد یتیم</div><div class="infoValue">${o.code||'—'}</div></div>
+      <div class="infoRow"><div class="infoLabel">منطقه</div><div class="infoValue">${o.region||'—'}</div></div>
+      <div class="infoRow"><div class="infoLabel">سطح تحصیلی</div><div class="infoValue">${educationLabel(o.education)}</div></div>
+      <div class="infoRow"><div class="infoLabel">نام مادر</div><div class="infoValue">${o.motherName||'—'}</div></div>
+      <div class="infoRow"><div class="infoLabel">آدرس</div><div class="infoValue">${o.address||'—'}</div></div>
+      <div class="infoRow"><div class="infoLabel">کفیل</div><div class="infoValue">${sponsor?sponsor.firstName+' '+sponsor.lastName:'ندارد'}</div></div>
+      <div class="infoRow"><div class="infoLabel">میانگین نمرات</div><div class="infoValue">${avg!==null?avg+' از ۱۰۰':'ثبت نشده'}</div></div>
+      <div class="infoRow"><div class="infoLabel">وضعیت</div><div class="infoValue"><span class="badge ${o.status==='active'?'badge-green':'badge-gray'}">${o.status==='active'?'فعال':'غیرفعال'}</span></div></div>
+      ${o.notes?`<div class="infoRow"><div class="infoLabel">توضیحات</div><div class="infoValue">${o.notes}</div></div>`:''}
+    </div>`;
+  openModal('detailModal');
+}
+
+function previewOrphanPhoto(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const data = ev.target.result;
+    $('orphanPhotoArea').innerHTML = `<img src="${data}" class="photoPreview">`;
+    // Save to IndexedDB when orphan is saved
+    $('orphanPhotoArea').dataset.photoData = data;
+  };
+  reader.readAsDataURL(file);
+}
+
+// Override saveOrphan to also save photo
+const _origSaveOrphan = saveOrphan;
+// (already handles photo below via getPhoto)
+
+/* ============================================================
+   SPONSORS
+   ============================================================ */
+function sponsorTypeLabel(v) {
+  return { individual:'فردی', family:'خانوادگی', organization:'سازمانی' }[v] || v || '—';
+}
+
+function renderSponsors() {
+  const q = ($('sponsorSearch')?.value||'').toLowerCase();
+  let list = STATE.sponsors.filter(s => {
+    if (q) {
+      const str = (s.firstName+' '+s.lastName+' '+(s.phone||'')).toLowerCase();
+      return str.includes(q);
+    }
+    return true;
+  });
+
+  const el = $('sponsorsList');
+  if (!list.length) {
+    el.innerHTML = `<div class="emptyState"><div class="emptyIcon">🤝</div><h3>کفیلی یافت نشد</h3><p>کفیل جدید اضافه کنید</p></div>`;
+    return;
+  }
+  el.innerHTML = `
+    <div class="tableWrap">
+      <table>
+        <thead><tr>
+          <th>نام</th><th>تلفن</th><th>نوع</th><th>یتیمان تحت کفالت</th><th>عملیات</th>
+        </tr></thead>
+        <tbody>${list.map(s => {
+          const count = STATE.orphans.filter(o => o.sponsorId === s.id).length;
+          return `<tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:10px">
+                <div class="avatar" style="background:linear-gradient(135deg,var(--secondary),var(--secondary-light));color:#3d2800">${(s.firstName||'?')[0]}</div>
+                <div style="font-weight:600">${s.firstName||''} ${s.lastName||''}</div>
+              </div>
+            </td>
+            <td>${s.phone||'—'}</td>
+            <td><span class="badge badge-blue">${sponsorTypeLabel(s.type)}</span></td>
+            <td><span class="badge badge-green">${count} یتیم</span></td>
+            <td>
+              <div style="display:flex;gap:6px">
+                ${canEdit()?`<button class="btn btn-sm" style="background:#f0f4f2" onclick="editSponsor('${s.id}')">✏️</button>
+                <button class="btn btn-sm btn-danger" onclick="deleteSponsor('${s.id}')">🗑</button>`:''}
+              </div>
+            </td>
+          </tr>`;
+        }).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function openAddSponsor() {
+  $('sponsorModalTitle').textContent = 'افزودن کفیل';
+  $('sponsorId').value = '';
+  ['sponsorFirstName','sponsorLastName','sponsorPhone','sponsorAddress','sponsorNotes'].forEach(id => $(id).value = '');
+  $('sponsorType').value = 'individual';
+  openModal('sponsorModal');
+}
+
+function editSponsor(id) {
+  const s = STATE.sponsors.find(x => x.id === id);
+  if (!s) return;
+  $('sponsorModalTitle').textContent = 'ویرایش کفیل';
+  $('sponsorId').value        = id;
+  $('sponsorFirstName').value = s.firstName||'';
+  $('sponsorLastName').value  = s.lastName||'';
+  $('sponsorPhone').value     = s.phone||'';
+  $('sponsorAddress').value   = s.address||'';
+  $('sponsorNotes').value     = s.notes||'';
+  $('sponsorType').value      = s.type||'individual';
+  openModal('sponsorModal');
+}
+
+async function saveSponsor() {
+  const fn = $('sponsorFirstName').value.trim();
+  const ln = $('sponsorLastName').value.trim();
+  if (!fn || !ln) { showToast('نام و نام خانوادگی الزامی است','error'); return; }
+  const id = $('sponsorId').value || uid();
+  const sponsor = {
+    id, firstName:fn, lastName:ln,
+    phone:$('sponsorPhone').value, type:$('sponsorType').value,
+    address:$('sponsorAddress').value, notes:$('sponsorNotes').value
+  };
+  const idx = STATE.sponsors.findIndex(x => x.id === id);
+  if (idx >= 0) STATE.sponsors[idx] = sponsor; else STATE.sponsors.push(sponsor);
+  await saveKey('sponsors', STATE.sponsors);
+  closeModal('sponsorModal');
+  renderSponsors();
+  showToast('✅ کفیل ذخیره شد');
+}
+
+function deleteSponsor(id) {
+  const s = STATE.sponsors.find(x => x.id === id);
+  confirm('🗑️', 'حذف کفیل', `آیا از حذف "${s?.firstName} ${s?.lastName}" مطمئنید؟`, async () => {
+    STATE.sponsors = STATE.sponsors.filter(x => x.id !== id);
+    await saveKey('sponsors', STATE.sponsors);
+    renderSponsors();
+    showToast('✅ کفیل حذف شد');
+  });
+}
+
+/* ============================================================
+   GRADES
+   ============================================================ */
+function gradeClass(score) {
+  score = Number(score||0);
+  if (score >= 70) return 'high';
+  if (score >= 40) return 'mid';
+  return 'low';
+}
+
+function renderGrades() {
+  const q = ($('gradeSearch')?.value||'').toLowerCase();
+  const p = $('gradePeriodFilter')?.value || '';
+  let list = STATE.grades.filter(g => {
+    if (p && String(g.period) !== p) return false;
+    if (q) {
+      const orphan = STATE.orphans.find(o => o.id === g.orphanId);
+      const name = orphan ? (orphan.firstName+' '+orphan.lastName).toLowerCase() : '';
+      const subj = (g.subject||'').toLowerCase();
+      if (!name.includes(q) && !subj.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const el = $('gradesList');
+  if (!list.length) {
+    el.innerHTML = `<div class="emptyState"><div class="emptyIcon">📊</div><h3>نمره‌ای یافت نشد</h3></div>`;
+    return;
+  }
+
+  // Group by orphan
+  const grouped = {};
+  list.forEach(g => {
+    if (!grouped[g.orphanId]) grouped[g.orphanId] = [];
+    grouped[g.orphanId].push(g);
+  });
+
+  el.innerHTML = Object.entries(grouped).map(([oid, grades]) => {
+    const orphan = STATE.orphans.find(o => o.id === oid);
+    const name = orphan ? orphan.firstName+' '+orphan.lastName : 'ناشناس';
+    const avg = Math.round(grades.reduce((a,g)=>a+Number(g.score||0),0)/grades.length);
+    const cls = gradeClass(avg);
+    return `
+      <div class="card" style="margin-bottom:14px">
+        <div class="cardHeader">
+          <div class="cardTitle">
+            <div class="avatar" style="width:32px;height:32px;font-size:13px">${(orphan?.firstName||'?')[0]}</div>
+            ${name}
+          </div>
+          <div style="font-size:13px;color:var(--text-muted)">میانگین: <strong class="gradeScore ${cls}" style="font-size:16px">${avg}</strong></div>
+        </div>
+        <div class="cardBody">
+          ${grades.map(g => {
+            const sc = Number(g.score||0);
+            const c = gradeClass(sc);
+            return `<div class="gradeItem">
+              <div>
+                <div class="gradeName">${g.subject||'—'}</div>
+                <div class="gradeSubject">ترم ${g.period||'—'} · ${g.year||'—'}</div>
+              </div>
+              <div class="gradeBar"><div class="gradeBarFill ${c}" style="width:${sc}%"></div></div>
+              <div class="gradeScore ${c}">${sc}</div>
+              ${canEdit()?`<div style="display:flex;gap:4px">
+                <button class="btn btn-sm" style="background:#f0f4f2;padding:6px" onclick="editGrade('${g.id}')">✏️</button>
+                <button class="btn btn-sm btn-danger" style="padding:6px" onclick="deleteGrade('${g.id}')">🗑</button>
+              </div>`:''}
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function openAddGrade() {
+  $('gradeModalTitle').textContent = 'ثبت نمره';
+  $('gradeId').value = '';
+  ['gradeSubject','gradeScore','gradeYear','gradeNotes'].forEach(id => $(id).value = '');
+  $('gradePeriod').value = '1';
+  const sel = $('gradeOrphanId');
+  sel.innerHTML = '<option value="">انتخاب یتیم...</option>' +
+    STATE.orphans.map(o => `<option value="${o.id}">${o.firstName} ${o.lastName}</option>`).join('');
+  openModal('gradeModal');
+}
+
+function editGrade(id) {
+  const g = STATE.grades.find(x => x.id === id);
+  if (!g) return;
+  $('gradeModalTitle').textContent = 'ویرایش نمره';
+  $('gradeId').value      = id;
+  $('gradeSubject').value = g.subject||'';
+  $('gradeScore').value   = g.score||'';
+  $('gradePeriod').value  = g.period||'1';
+  $('gradeYear').value    = g.year||'';
+  $('gradeNotes').value   = g.notes||'';
+  const sel = $('gradeOrphanId');
+  sel.innerHTML = '<option value="">انتخاب یتیم...</option>' +
+    STATE.orphans.map(o => `<option value="${o.id}" ${o.id===g.orphanId?'selected':''}>${o.firstName} ${o.lastName}</option>`).join('');
+  openModal('gradeModal');
+}
+
+async function saveGrade() {
+  const oid = $('gradeOrphanId').value;
+  const subj = $('gradeSubject').value.trim();
+  const score = $('gradeScore').value;
+  if (!oid) { showToast('یتیم را انتخاب کنید','error'); return; }
+  if (!subj) { showToast('نام درس الزامی است','error'); return; }
+  if (score===''||isNaN(score)||Number(score)<0||Number(score)>100) { showToast('نمره باید بین ۰ تا ۱۰۰ باشد','error'); return; }
+
+  const id = $('gradeId').value || uid();
+  const grade = { id, orphanId:oid, subject:subj, score:Number(score),
+    period:$('gradePeriod').value, year:$('gradeYear').value, notes:$('gradeNotes').value };
+  const idx = STATE.grades.findIndex(x => x.id === id);
+  if (idx >= 0) STATE.grades[idx] = grade; else STATE.grades.push(grade);
+  await saveKey('grades', STATE.grades);
+  closeModal('gradeModal');
+  renderGrades();
+  showToast('✅ نمره ذخیره شد');
+}
+
+function deleteGrade(id) {
+  confirm('🗑️','حذف نمره','آیا مطمئنید?', async () => {
+    STATE.grades = STATE.grades.filter(x => x.id !== id);
+    await saveKey('grades', STATE.grades);
+    renderGrades();
+    showToast('✅ نمره حذف شد');
+  });
+}
+
+/* ============================================================
+   BOOKS
+   ============================================================ */
+const bookEmojis = ['📗','📘','📙','📕','📔','📒','📓','📃','📜'];
+function bookEmoji(id) { return bookEmojis[id?.charCodeAt(0)%bookEmojis.length] || '📚'; }
+function bookStatusLabel(v) { return v==='borrowed'?'امانت داده شده':'موجود'; }
+
+function renderBooks() {
+  const q = ($('bookSearch')?.value||'').toLowerCase();
+  const f = $('bookStatusFilter')?.value || '';
+  let list = STATE.books.filter(b => {
+    if (f && b.status !== f) return false;
+    if (q) {
+      const s = ((b.title||'')+(b.author||'')+(b.category||'')).toLowerCase();
+      if (!s.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const el = $('booksList');
+  if (!list.length) {
+    el.innerHTML = `<div class="emptyState" style="grid-column:1/-1"><div class="emptyIcon">📚</div><h3>کتابی یافت نشد</h3></div>`;
+    return;
+  }
+  el.innerHTML = list.map(b => {
+    const borrower = b.borrowerId ? STATE.orphans.find(o=>o.id===b.borrowerId) : null;
+    return `
+      <div class="bookCard" onclick="viewBook('${b.id}')">
+        <div class="bookCover">${bookEmoji(b.id)}</div>
+        <div class="bookInfo">
+          <div class="bookTitle">${truncate(b.title,18)}</div>
+          <div class="bookAuthor">${truncate(b.author,16)}</div>
+          <div class="bookStatus">
+            <span class="badge ${b.status==='borrowed'?'badge-orange':'badge-green'}">${bookStatusLabel(b.status)}</span>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function openAddBook() {
+  $('bookModalTitle').textContent = 'افزودن کتاب';
+  $('bookId').value = '';
+  ['bookTitle','bookAuthor','bookCategory','bookNotes'].forEach(id => $(id).value = '');
+  $('bookQty').value = '1';
+  $('bookStatus').value = 'available';
+  const sel = $('bookBorrower');
+  sel.innerHTML = '<option value="">انتخاب کنید...</option>' +
+    STATE.orphans.map(o => `<option value="${o.id}">${o.firstName} ${o.lastName}</option>`).join('');
+  openModal('bookModal');
+}
+
+function viewBook(id) {
+  const b = STATE.books.find(x => x.id === id);
+  if (!b) return;
+  const borrower = b.borrowerId ? STATE.orphans.find(o=>o.id===b.borrowerId) : null;
+  $('detailContent').innerHTML = `
+    <div style="background:linear-gradient(135deg,var(--primary),var(--primary-light));padding:30px 20px;text-align:center;color:white">
+      <div style="font-size:56px;margin-bottom:10px">${bookEmoji(b.id)}</div>
+      <div style="font-size:18px;font-weight:700">${b.title}</div>
+      <div style="font-size:13px;opacity:0.8;margin-top:4px">${b.author||'—'}</div>
+    </div>
+    <div class="modalBody" style="padding:16px 20px">
+      <div class="infoRow"><div class="infoLabel">موضوع</div><div class="infoValue">${b.category||'—'}</div></div>
+      <div class="infoRow"><div class="infoLabel">تعداد موجود</div><div class="infoValue">${b.qty||1}</div></div>
+      <div class="infoRow"><div class="infoLabel">وضعیت</div><div class="infoValue"><span class="badge ${b.status==='borrowed'?'badge-orange':'badge-green'}">${bookStatusLabel(b.status)}</span></div></div>
+      ${borrower?`<div class="infoRow"><div class="infoLabel">امانت‌گیرنده</div><div class="infoValue">${borrower.firstName} ${borrower.lastName}</div></div>`:''}
+      ${b.notes?`<div class="infoRow"><div class="infoLabel">توضیحات</div><div class="infoValue">${b.notes}</div></div>`:''}
+      ${canEdit()?`<div style="margin-top:14px;display:flex;gap:8px">
+        <button class="btn btn-outline btn-sm" onclick="closeModal('detailModal');editBook('${b.id}')">✏️ ویرایش</button>
+        <button class="btn btn-danger btn-sm" onclick="closeModal('detailModal');deleteBook('${b.id}')">🗑 حذف</button>
+      </div>`:''}
+    </div>`;
+  openModal('detailModal');
+}
+
+function editBook(id) {
+  const b = STATE.books.find(x => x.id === id);
+  if (!b) return;
+  $('bookModalTitle').textContent = 'ویرایش کتاب';
+  $('bookId').value      = id;
+  $('bookTitle').value   = b.title||'';
+  $('bookAuthor').value  = b.author||'';
+  $('bookCategory').value= b.category||'';
+  $('bookQty').value     = b.qty||1;
+  $('bookStatus').value  = b.status||'available';
+  $('bookNotes').value   = b.notes||'';
+  const sel = $('bookBorrower');
+  sel.innerHTML = '<option value="">انتخاب کنید...</option>' +
+    STATE.orphans.map(o => `<option value="${o.id}" ${o.id===b.borrowerId?'selected':''}>${o.firstName} ${o.lastName}</option>`).join('');
+  openModal('bookModal');
+}
+
+async function saveBook() {
+  const title = $('bookTitle').value.trim();
+  if (!title) { showToast('نام کتاب الزامی است','error'); return; }
+  const id = $('bookId').value || uid();
+  const book = {
+    id, title, author:$('bookAuthor').value, category:$('bookCategory').value,
+    qty:Number($('bookQty').value)||1, status:$('bookStatus').value,
+    borrowerId:$('bookBorrower').value, notes:$('bookNotes').value
+  };
+  const idx = STATE.books.findIndex(x => x.id === id);
+  if (idx >= 0) STATE.books[idx] = book; else STATE.books.push(book);
+  await saveKey('books', STATE.books);
+  closeModal('bookModal');
+  renderBooks();
+  showToast('✅ کتاب ذخیره شد');
+}
+
+function deleteBook(id) {
+  confirm('🗑️','حذف کتاب','آیا مطمئنید?', async () => {
+    STATE.books = STATE.books.filter(x => x.id !== id);
+    await saveKey('books', STATE.books);
+    renderBooks();
+    showToast('✅ کتاب حذف شد');
+  });
+}
+
+/* ============================================================
+   USERS
+   ============================================================ */
+function renderUsers() {
+  if (STATE.user?.role !== 'admin') return;
+  const el = $('usersList');
+  if (!STATE.users.length) {
+    el.innerHTML = `<div class="emptyState"><div class="emptyIcon">👥</div><h3>کاربری یافت نشد</h3></div>`;
+    return;
+  }
+  el.innerHTML = `
+    <div class="tableWrap">
+      <table>
+        <thead><tr><th>نام کاربری</th><th>نام کامل</th><th>نقش</th><th>عملیات</th></tr></thead>
+        <tbody>${STATE.users.map(u => `
+          <tr>
+            <td><strong>${u.username}</strong></td>
+            <td>${u.fullName||'—'}</td>
+            <td><span class="badge roleBadge-${u.role}">${roleLabel(u.role)}</span></td>
+            <td>
+              <div style="display:flex;gap:6px">
+                <button class="btn btn-sm" style="background:#f0f4f2" onclick="editUser('${u.id}')">✏️</button>
+                ${u.id!=='u1'?`<button class="btn btn-sm btn-danger" onclick="deleteUser('${u.id}')">🗑</button>`:''}
+              </div>
+            </td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function openAddUser() {
+  $('userModalTitle').textContent = 'افزودن کاربر';
+  $('userId').value = '';
+  ['userUsername','userPassword','userFullname'].forEach(id => $(id).value='');
+  $('userRole').value = 'viewer';
+  openModal('userModal');
+}
+
+function editUser(id) {
+  const u = STATE.users.find(x => x.id === id);
+  if (!u) return;
+  $('userModalTitle').textContent = 'ویرایش کاربر';
+  $('userId').value = id;
+  $('userUsername').value = u.username||'';
+  $('userPassword').value = '';
+  $('userFullname').value = u.fullName||'';
+  $('userRole').value     = u.role||'viewer';
+  openModal('userModal');
+}
+
+async function saveUser() {
+  const username = $('userUsername').value.trim();
+  const fullName = $('userFullname').value.trim();
+  if (!username || !fullName) { showToast('نام کاربری و نام کامل الزامی است','error'); return; }
+  const id = $('userId').value || uid();
+  const password = $('userPassword').value;
+  const existing = STATE.users.find(x => x.id === id);
+  const user = {
+    id, username, fullName, role:$('userRole').value,
+    password: password || (existing?.password || 'change123')
+  };
+  const idx = STATE.users.findIndex(x => x.id === id);
+  if (idx >= 0) STATE.users[idx] = user; else STATE.users.push(user);
+  await saveKey('users', STATE.users);
+  closeModal('userModal');
+  renderUsers();
+  showToast('✅ کاربر ذخیره شد');
+}
+
+function deleteUser(id) {
+  confirm('🗑️','حذف کاربر','آیا مطمئنید?', async () => {
+    STATE.users = STATE.users.filter(x => x.id !== id);
+    await saveKey('users', STATE.users);
+    renderUsers();
+    showToast('✅ کاربر حذف شد');
+  });
+}
+
+/* ============================================================
+   CHANGE PASSWORD
+   ============================================================ */
+async function changePassword() {
+  const oldPw = $('oldPassword').value;
+  const newPw = $('newPassword').value;
+  const newPw2 = $('newPassword2').value;
+  if (!oldPw || !newPw) { showToast('همه فیلدها را پر کنید','error'); return; }
+  if (newPw !== newPw2) { showToast('رمزهای جدید یکسان نیستند','error'); return; }
+  if (newPw.length < 4) { showToast('رمز جدید حداقل ۴ کاراکتر باشد','error'); return; }
+
+  const users = STATE.users;
+  const me = users.find(u => u.id === STATE.user.id);
+  if (!me) { showToast('کاربر یافت نشد','error'); return; }
+  if (me.password !== oldPw) { showToast('رمز عبور فعلی اشتباه است','error'); return; }
+
+  me.password = newPw;
+  await saveKey('users', users);
+  $('oldPassword').value = $('newPassword').value = $('newPassword2').value = '';
+  showToast('✅ رمز عبور با موفقیت تغییر کرد');
+}
+
+/* ============================================================
+   REPORTS
+   ============================================================ */
+function exportData() {
+  const data = {
+    orphans: STATE.orphans, sponsors: STATE.sponsors,
+    grades: STATE.grades, books: STATE.books,
+    exportedAt: new Date().toISOString()
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `oms_backup_${today().replace(/\//g,'-')}.json`;
+  a.click(); URL.revokeObjectURL(url);
+  showToast('✅ فایل پشتیبان دریافت شد');
+}
+
+function importDataClick() { $('importFile').click(); }
+
+async function importData(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const data = JSON.parse(text);
+    confirm('📤','وارد کردن داده','داده‌های موجود جایگزین می‌شوند. ادامه دهید؟', async () => {
+      if (data.orphans)  { STATE.orphans  = data.orphans;  await saveKey('orphans',  STATE.orphans); }
+      if (data.sponsors) { STATE.sponsors = data.sponsors; await saveKey('sponsors', STATE.sponsors); }
+      if (data.grades)   { STATE.grades   = data.grades;   await saveKey('grades',   STATE.grades); }
+      if (data.books)    { STATE.books    = data.books;    await saveKey('books',    STATE.books); }
+      showToast('✅ داده‌ها با موفقیت وارد شدند');
+      renderDashboard();
+    });
+  } catch { showToast('❌ فایل نامعتبر است','error'); }
+  e.target.value = '';
+}
+
+function generateOrphanReport() {
+  const total = STATE.orphans.length;
+  const active = STATE.orphans.filter(o=>o.status==='active').length;
+  const male = STATE.orphans.filter(o=>o.gender==='male').length;
+  const female = STATE.orphans.filter(o=>o.gender==='female').length;
+  const byEdu = {};
+  STATE.orphans.forEach(o => { byEdu[o.education||'نامشخص'] = (byEdu[o.education||'نامشخص']||0)+1; });
+  const withSponsor = STATE.orphans.filter(o=>o.sponsorId).length;
+
+  showReport(`
+    <h3 style="font-size:16px;font-weight:700;margin-bottom:16px">📊 گزارش یتیمان</h3>
+    <div class="statsGrid">
+      <div class="statCard accent1" data-icon="👶"><div class="statNum">${total}</div><div class="statLabel">کل</div></div>
+      <div class="statCard accent2" data-icon="✅"><div class="statNum">${active}</div><div class="statLabel">فعال</div></div>
+      <div class="statCard accent3" data-icon="👦"><div class="statNum">${male}</div><div class="statLabel">پسر</div></div>
+      <div class="statCard accent4" data-icon="👧"><div class="statNum">${female}</div><div class="statLabel">دختر</div></div>
+    </div>
+    <div class="card"><div class="cardBody">
+      <div class="infoRow"><div class="infoLabel">دارای کفیل</div><div class="infoValue">${withSponsor} نفر (${total?Math.round(withSponsor/total*100):0}%)</div></div>
+      <div class="infoRow"><div class="infoLabel">بدون کفیل</div><div class="infoValue">${total-withSponsor} نفر</div></div>
+      ${Object.entries(byEdu).map(([k,v])=>`<div class="infoRow"><div class="infoLabel">${educationLabel(k)}</div><div class="infoValue">${v} نفر</div></div>`).join('')}
+    </div></div>
+  `);
+}
+
+function generateGradeReport() {
+  if (!STATE.grades.length) { showReport('<div class="emptyState"><div class="emptyIcon">📊</div><h3>نمره‌ای ثبت نشده</h3></div>'); return; }
+  const scores = STATE.grades.map(g=>Number(g.score||0));
+  const avg = Math.round(scores.reduce((a,b)=>a+b,0)/scores.length);
+  const max = Math.max(...scores);
+  const min = Math.min(...scores);
+  const passing = scores.filter(s=>s>=40).length;
+
+  showReport(`
+    <h3 style="font-size:16px;font-weight:700;margin-bottom:16px">🎓 گزارش تحصیلی</h3>
+    <div class="statsGrid">
+      <div class="statCard accent1" data-icon="📊"><div class="statNum">${avg}</div><div class="statLabel">میانگین کل</div></div>
+      <div class="statCard accent2" data-icon="⬆️"><div class="statNum">${max}</div><div class="statLabel">بالاترین نمره</div></div>
+      <div class="statCard accent3" data-icon="⬇️"><div class="statNum">${min}</div><div class="statLabel">پایین‌ترین نمره</div></div>
+      <div class="statCard accent4" data-icon="✅"><div class="statNum">${passing}</div><div class="statLabel">قبول‌شدگان</div></div>
+    </div>
+    <div class="card"><div class="cardBody">
+      <div class="infoRow"><div class="infoLabel">کل نمرات</div><div class="infoValue">${STATE.grades.length}</div></div>
+      <div class="infoRow"><div class="infoLabel">درصد قبولی</div><div class="infoValue">${Math.round(passing/scores.length*100)}%</div></div>
+      <div class="infoRow"><div class="infoLabel">مردودی</div><div class="infoValue">${scores.length-passing} مورد</div></div>
+    </div></div>
+  `);
+}
+
+function generateSponsorReport() {
+  const total = STATE.sponsors.length;
+  const byType = {};
+  STATE.sponsors.forEach(s => { byType[s.type||'individual'] = (byType[s.type||'individual']||0)+1; });
+  const orphansWithSponsor = STATE.orphans.filter(o=>o.sponsorId).length;
+
+  showReport(`
+    <h3 style="font-size:16px;font-weight:700;margin-bottom:16px">🤝 گزارش کفالت</h3>
+    <div class="statsGrid">
+      <div class="statCard accent1" data-icon="🤝"><div class="statNum">${total}</div><div class="statLabel">کل کفلا</div></div>
+      <div class="statCard accent2" data-icon="👶"><div class="statNum">${orphansWithSponsor}</div><div class="statLabel">یتیمان تحت کفالت</div></div>
+    </div>
+    <div class="card"><div class="cardBody">
+      ${Object.entries(byType).map(([k,v])=>`<div class="infoRow"><div class="infoLabel">${sponsorTypeLabel(k)}</div><div class="infoValue">${v} نفر</div></div>`).join('')}
+    </div></div>
+  `);
+}
+
+function showReport(html) {
+  const el = $('reportOutput');
+  el.style.display = 'block';
+  el.innerHTML = html;
+  el.scrollIntoView({ behavior: 'smooth' });
+}
+
+/* ============================================================
+   KEYBOARD / UX
+   ============================================================ */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modalOverlay.open').forEach(m => m.classList.remove('open'));
+    document.body.style.overflow = '';
+    closeSidebar();
+    closeMoreMenu();
+  }
+  if (e.key === 'Enter' && $('loginPage').style.display !== 'none') {
+    if (document.activeElement === $('loginUsername') || document.activeElement === $('loginPassword')) {
+      doLogin();
+    }
+  }
+});
+
+// Close modal on overlay click
+document.querySelectorAll('.modalOverlay').forEach(m => {
+  m.addEventListener('click', e => {
+    if (e.target === m) { m.classList.remove('open'); document.body.style.overflow = ''; }
+  });
+});
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+(async function boot() {
+  await openPhotoDB().catch(()=>{});
+
+  // Try to restore session
+  const token = lsGet('token');
+  const user  = lsGet('user');
+  if (token && user) {
+    STATE.token = token;
+    STATE.user  = user;
+    loadFromLS();  // load from LS immediately
+    initApp();
+    syncFromServer().then(() => refreshCurrentPage()); // then sync in background
+  } else {
+    $('loginPage').style.display = 'flex';
+  }
+})();
+</script>
+</body>
+</html>
